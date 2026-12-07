@@ -3,24 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One Workflow From Patient Visit To Payment · Tingyu Su</title>
+<title>Case Study · Tingyu Su</title>
 <link rel="icon" href="../assets/favicon/favicon.png" type="image/png">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="The end-to-end product workflow of Youlify, designed by Tingyu Su.">
 <link rel="stylesheet" href="https://use.typekit.net/zoh5fgq.css">
 <link rel="stylesheet" href="case.css">
 <script src="../projects-auth.js"></script>
-<script>
-  /* Gate before paint: only visitors who entered the passcode can view. */
-  (function () {
-    if (!window.TingyuProjectsAuth || !TingyuProjectsAuth.isAllowed()) {
-      location.replace("../work.html");
-      return;
-    }
-    TingyuProjectsAuth.touch();
-    document.documentElement.classList.remove("projects-locked");
-  })();
-</script>
 <noscript>
   <meta http-equiv="refresh" content="0;url=../work.html">
 </noscript>
@@ -66,133 +54,7 @@
 </header>
 
 <main id="projects-content" hidden>
-  <article>
-    <!-- Hero: title, hero image, timeframe, my responsibility -->
-    <header class="case-hero">
-      <div class="wrap">
-        <div class="case-copy">
-          <p class="tag case-kicker">Youlify · End-To-End Product Workflow</p>
-          <h1 class="case-title">One Workflow From Patient Visit To Payment</h1>
-          <p class="case-sub">An AI revenue cycle platform where agents handle the routine work and billing teams stay in control. Winner of the iF Design Award.</p>
-        </div>
-        <div class="ph case-hero-media" role="img" aria-label="Image placeholder: The full revenue cycle workflow"></div>
-        <div class="case-meta">
-          <div>
-            <p class="tag">Company</p>
-            <p>Youlify</p>
-          </div>
-          <div>
-            <p class="tag">Timeframe</p>
-            <p>2025 – 2026</p>
-          </div>
-          <div>
-            <p class="tag">My Responsibility</p>
-            <ul>
-            <li>End-to-end product design</li>
-            <li>Workflow and service mapping</li>
-            <li>Agent and human handoff design</li>
-            <li>Interaction and visual design</li>
-            </ul>
-          </div>
-          <div>
-            <p class="tag">Platform</p>
-            <p>Web Application &amp; Billing Service</p>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="wrap case-body">
-      <nav class="case-toc" aria-label="On this page">
-        <a href="#overview">Overview</a>
-        <a href="#problem">Problem</a>
-        <a href="#approach">Approach</a>
-        <a href="#solution">Solution</a>
-        <a href="#impact">Impact</a>
-      </nav>
-
-      <div class="case-content">
-        <section class="case-section" id="overview">
-          <p class="tag">Overview</p>
-          <h2>Getting paid in US healthcare takes too many steps and too many tools.</h2>
-          <p>After a patient visit, a claim has to be coded, checked, sent, tracked, corrected, and sometimes appealed before the practice gets paid. Billing teams did this across EHRs, clearinghouses, payer portals, and spreadsheets.</p>
-          <p>Youlify brings the whole cycle into one product. As the founding designer, I designed it from the first claim to the final payment.</p>
-          <figure class="fig fig-wide">
-            <div class="ph" role="img" aria-label="Image placeholder: The full workflow on one map"></div>
-            <figcaption>The full workflow on one map</figcaption>
-          </figure>
-        </section>
-        <section class="case-section" id="problem">
-          <p class="tag">Problem</p>
-          <h2>Automation without visibility feels like a black box.</h2>
-          <p>AI can do much of this work. But billing is regulated, and every mistake costs money. Teams would only hand work to AI if they could see what it did and step in at any time.</p>
-          <ul class="rows">
-            <li><span class="k">Fragmented tools</span><span class="d">Staff re-entered the same data in several systems and lost track of claims between them.</span></li>
-            <li><span class="k">Late signals</span><span class="d">Denials and underpayments were often found weeks later in a report.</span></li>
-            <li><span class="k">No clear owner</span><span class="d">It was hard to tell which claims needed a person and which were fine.</span></li>
-          </ul>
-        </section>
-        <section class="case-section" id="approach">
-          <p class="tag">Approach</p>
-          <h2>One agent for each step. One place to supervise them.</h2>
-          <p>I mapped the revenue cycle with physicians and certified billers. For each step, we defined what the AI does alone, what it drafts for review, and what stays with a person.</p>
-          <ul class="rows">
-            <li><span class="k">Patient Access</span><span class="d">Calculates and explains what the patient owes before check-in.</span></li>
-            <li><span class="k">Documentation &amp; Coding</span><span class="d">Checks documentation and coding, and fixes common errors.</span></li>
-            <li><span class="k">Payment Integrity</span><span class="d">Spots denials and underpayments as they happen.</span></li>
-            <li><span class="k">Denial Management</span><span class="d">Finds patterns, maps root causes, and drafts appeals for expert review.</span></li>
-            <li><span class="k">Payer Policy</span><span class="d">Tracks payer rules and explains what changed.</span></li>
-          </ul>
-          <figure class="fig fig-wide">
-            <div class="ph" role="img" aria-label="Image placeholder: Agent and human handoffs across the cycle"></div>
-            <figcaption>Agent and human handoffs across the cycle</figcaption>
-          </figure>
-        </section>
-        <section class="case-section" id="solution">
-          <p class="tag">Solution</p>
-          <h2>A command center built for supervision.</h2>
-          <ul class="rows">
-            <li><span class="k">Work queue</span><span class="d">Claims are sorted by what needs a person now. Everything else keeps moving.</span></li>
-            <li><span class="k">Claim detail</span><span class="d">Every claim has a full history from submission to payment, including what each agent did and why.</span></li>
-            <li><span class="k">Review and approve</span><span class="d">Agent drafts appear next to the source documents. Users approve, edit, or reject in one step.</span></li>
-            <li><span class="k">Bulk actions</span><span class="d">Fix a pattern once and apply it to every claim that shares it.</span></li>
-          </ul>
-          <div class="fig fig-pair">
-            <div class="fig-grid">
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Work queue"></div>
-                <figcaption>Work queue</figcaption>
-              </figure>
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Claim detail with agent history"></div>
-                <figcaption>Claim detail with agent history</figcaption>
-              </figure>
-            </div>
-          </div>
-          <p>The product works on its own or with Youlify's billing service. Both use the same screens, so clients see exactly what our team sees.</p>
-          <figure class="fig fig-wide">
-            <div class="ph" role="img" aria-label="Image placeholder: Reviewing an agent's draft appeal"></div>
-            <figcaption>Reviewing an agent's draft appeal</figcaption>
-          </figure>
-        </section>
-        <section class="case-section" id="impact">
-          <p class="tag">Impact</p>
-          <h2>Faster payments, fewer denials.</h2>
-          <ul class="stats">
-            <li><span class="n">51 days</span><span class="t">Shorter payment cycles</span></li>
-            <li><span class="n">84%</span><span class="t">Fewer denials</span></li>
-            <li><span class="n">90%</span><span class="t">Appeal success rate</span></li>
-          </ul>
-          <p>Youlify has processed more than 3.6 million claims and managed more than $175 million in transactions. The work received the iF Design Award.</p>
-        </section>
-
-        <nav class="case-next" aria-label="Next project">
-          <p class="tag">Next Project</p>
-          <a href="healthcare-fintech-branding.html">Branding A Healthcare Fintech Product →</a>
-        </nav>
-      </div>
-    </div>
-  </article>
+  <script type="application/octet-stream" id="project-payload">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</script>
 </main>
 
 <footer>

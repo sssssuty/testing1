@@ -3,24 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ask Your Revenue Data Anything · Tingyu Su</title>
+<title>Case Study · Tingyu Su</title>
 <link rel="icon" href="../assets/favicon/favicon.png" type="image/png">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="An AI conversation with data visualization for Youlify, designed by Tingyu Su.">
 <link rel="stylesheet" href="https://use.typekit.net/zoh5fgq.css">
 <link rel="stylesheet" href="case.css">
 <script src="../projects-auth.js"></script>
-<script>
-  /* Gate before paint: only visitors who entered the passcode can view. */
-  (function () {
-    if (!window.TingyuProjectsAuth || !TingyuProjectsAuth.isAllowed()) {
-      location.replace("../work.html");
-      return;
-    }
-    TingyuProjectsAuth.touch();
-    document.documentElement.classList.remove("projects-locked");
-  })();
-</script>
 <noscript>
   <meta http-equiv="refresh" content="0;url=../work.html">
 </noscript>
@@ -66,143 +54,7 @@
 </header>
 
 <main id="projects-content" hidden>
-  <article>
-    <!-- Hero: title, hero image, timeframe, my responsibility -->
-    <header class="case-hero">
-      <div class="wrap">
-        <div class="case-copy">
-          <p class="tag case-kicker">Youlify · AI Conversation With Data Visualization</p>
-          <h1 class="case-title">Ask Your Revenue Data Anything</h1>
-          <p class="case-sub">A conversational AI analyst that answers billing questions in plain language, with a chart and the claims behind it.</p>
-        </div>
-        <div class="ph case-hero-media" role="img" aria-label="Image placeholder: Conversation view with an answer and a chart"></div>
-        <div class="case-meta">
-          <div>
-            <p class="tag">Company</p>
-            <p>Youlify</p>
-          </div>
-          <div>
-            <p class="tag">Timeframe</p>
-            <p>2026</p>
-          </div>
-          <div>
-            <p class="tag">My Responsibility</p>
-            <ul>
-            <li>Product design lead</li>
-            <li>Conversation design</li>
-            <li>Data visualization system</li>
-            <li>Prototyping and testing</li>
-            </ul>
-          </div>
-          <div>
-            <p class="tag">Platform</p>
-            <p>Web Application</p>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="wrap case-body">
-      <nav class="case-toc" aria-label="On this page">
-        <a href="#overview">Overview</a>
-        <a href="#problem">Problem</a>
-        <a href="#approach">Approach</a>
-        <a href="#solution">Solution</a>
-        <a href="#impact">Impact</a>
-      </nav>
-
-      <div class="case-content">
-        <section class="case-section" id="overview">
-          <p class="tag">Overview</p>
-          <h2>Billing data is rich. Getting an answer from it was slow.</h2>
-          <p>Youlify runs the revenue cycle for healthcare practices. Every claim, denial, and payment lives in the system. But when a practice owner asked a simple question, like why collections dropped last month, someone still had to export a report and build a chart by hand.</p>
-          <p>I designed a conversation where users ask a question and get three things back: a short answer, a chart, and the claims behind the number.</p>
-          <figure class="fig fig-wide">
-            <div class="ph" role="img" aria-label="Image placeholder: The conversation view: question, answer, chart, and source claims"></div>
-            <figcaption>The conversation view: question, answer, chart, and source claims</figcaption>
-          </figure>
-        </section>
-        <section class="case-section" id="problem">
-          <p class="tag">Problem</p>
-          <h2>Dashboards only answer the questions we predicted.</h2>
-          <p>Working with practice owners, billing managers, and our own billing team, three problems kept coming up.</p>
-          <ul class="rows">
-            <li><span class="k">Fixed dashboards</span><span class="d">Each new question needed a new report. Most questions were asked once and never again.</span></li>
-            <li><span class="k">Not everyone is an analyst</span><span class="d">Physicians know their practice, not pivot tables. They wanted answers, not tools.</span></li>
-            <li><span class="k">Money needs proof</span><span class="d">A wrong number is worse than no number. Users would not trust an AI answer they could not check.</span></li>
-          </ul>
-        </section>
-        <section class="case-section" id="approach">
-          <p class="tag">Approach</p>
-          <h2>Answer first. Chart second. Proof third.</h2>
-          <p>Every response follows the same order, so users always know where to look.</p>
-          <ul class="rows">
-            <li><span class="k">Answer</span><span class="d">One or two sentences that state the result in plain words.</span></li>
-            <li><span class="k">Chart</span><span class="d">The AI picks the chart type from the question. Trends get a line. Comparisons get bars. A single number gets a stat.</span></li>
-            <li><span class="k">Proof</span><span class="d">The filters, date range, and claims used. One click opens the full list.</span></li>
-          </ul>
-          <div class="fig fig-pair">
-            <div class="fig-grid">
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Question types mapped to chart types"></div>
-                <figcaption>Question types mapped to chart types</figcaption>
-              </figure>
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Chart anatomy: title, unit, legend, source"></div>
-                <figcaption>Chart anatomy: title, unit, legend, source</figcaption>
-              </figure>
-            </div>
-          </div>
-          <p>I kept the chart set small on purpose. A few chart types cover most billing questions, and a small set is easier to keep correct and consistent.</p>
-        </section>
-        <section class="case-section" id="solution">
-          <p class="tag">Solution</p>
-          <h2>A conversation that leads to action.</h2>
-          <ul class="rows">
-            <li><span class="k">Suggested questions</span><span class="d">The empty state offers questions based on the user's role and recent activity, so no one starts from a blank box.</span></li>
-            <li><span class="k">Follow-ups</span><span class="d">Users refine the same chart by asking: "only Medicare" or "compare to last quarter". The chart updates in place.</span></li>
-            <li><span class="k">Drill down</span><span class="d">Click any bar or point to see the claims behind it.</span></li>
-            <li><span class="k">Pin to dashboard</span><span class="d">Save a useful answer as a live tile. The dashboard becomes personal over time.</span></li>
-            <li><span class="k">Hand off to an agent</span><span class="d">When an answer shows a problem, the user can act on it. For example, send a group of denied claims to the appeals agent.</span></li>
-          </ul>
-          <figure class="fig fig-wide">
-            <div class="ph" role="img" aria-label="Image placeholder: A follow-up question updates the chart in place"></div>
-            <figcaption>A follow-up question updates the chart in place</figcaption>
-          </figure>
-          <div class="fig fig-trio">
-            <div class="fig-grid">
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Drill down into claims"></div>
-                <figcaption>Drill down into claims</figcaption>
-              </figure>
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Pin to dashboard"></div>
-                <figcaption>Pin to dashboard</figcaption>
-              </figure>
-              <figure>
-                <div class="ph" role="img" aria-label="Image placeholder: Hand off to an agent"></div>
-                <figcaption>Hand off to an agent</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-        <section class="case-section" id="impact">
-          <p class="tag">Impact</p>
-          <h2>From waiting for a report to asking a question.</h2>
-          <p>Questions that used to need a custom report now take one message. Our billing team uses the same tool to prepare client reviews, and practice owners can check their numbers without waiting for us.</p>
-          <ul class="stats">
-            <li><span class="n">3.6M+</span><span class="t">Claims processed on the platform</span></li>
-            <li><span class="n">$175M+</span><span class="t">Transactions managed</span></li>
-          </ul>
-        </section>
-
-        <nav class="case-next" aria-label="Next project">
-          <p class="tag">Next Project</p>
-          <a href="end-to-end-product-workflow.html">End-To-End Product Workflow →</a>
-        </nav>
-      </div>
-    </div>
-  </article>
+  <script type="application/octet-stream" id="project-payload">VxTBuji0Nd02MJiiwgw5HV/doqPOzCigN4lVu9ZP84H9NZFzYNPEuYotmx2WDERoy1JO6KWHmQNQag1rNjX3JjNhYxDYi8IF2dXinPvZdbj64oX2sUUrK4rg2SV2motDgmLtb/EcZbJSjsWjuVkdV0kuqSSfSG6uKfx70nJ43KJFhgZj4ospUButqCNXvsW1p16Jm4mDO21o3MDXeeOSrNzoIi3KIWZQRBwgGjVk5htlQobIFl/31FoEuGW6zYoeuO1Jamq3xfRUe/YD7KE1Svgt12Q/HbwxqzWeMxM5LTdtvEW8ATKeIb3LOo4A41+6LRoeDGo0OO+vTBgMX1m/i+UlmJsY6p846ZbhtLtTzF0ap/MkXibxcpnfeKlzwRer9R+q1IkXaVGHNi9+hR5PivQtbdTMe3rIGZOoeWuXXSOGiOGTR+9zQjoBELGXLeyanggnnLDD5VqM09edg0ZgXfv8bI4uq8zw9reYiP38qaq3IocHmJem2YF0+LsHBrseIAAdj1oe8JFsPWN5xNKAARNz3Xc3wUO+E44frIb1z7xnldsyqh/oPr7ik03FH45NY3v67wAE6IVqh2YwFxFBxG3GTA9X5cEG2cVidusMuZ/C6Ch3M+Rj4zyfionMycY/sYf7Q6Uq3A4gxwmbF5/eFpjAVR/LP8OjixIQDmPI1DvNrEcoF0DCS212sspYbH2shmk4InfGFYOKrdL9FJF+NMfzBS3saD9AlXf6HHlXbNq1bjKtTiMU91vV9kDleVwwtai3SHEtKUxElf06MAJuP3FP8IQeyLNfQdyYmfxegu02cjEetWkc868J7xB3pPv3HomKiwIeQ2tXDTpdCQMp9S+unjWZlhVKS+8W28jBXYOGd+tUgfjqW7eb47LV55h9MfNosCWpUBMWqCTjvTLEZW8dFXj40F19Z3SIUGC4fbDCA6HiXAg+b466I6q54594rSdpfTc0/+Am1pXnc/SPdFohHQA+PNxtToEqbj+08PXgbA3p2S0bhGFPb42ZqSCjn7kbQeIEk1bt4WFzQI4OChR8LM4ZWeZrDV9DDVROJI83KQnd+NRXN1y4RFjgMgM1QDHxebiDGryWxOl5Y9fkBzRLLFGurUo453zKK3PcMYaZABpbosgqxZ/MSqAYh7T12iYhX96qPUR0W6mb27nFOTxKP/9KNxjYdBMekxRcnfUcN5ObbOjYqGRj8UFDpQUFHagqd24WPWlqhloxl4hHJpUAUzMh8Hit3L3Beo3UYFGejJ4ZwglApyi1zokog80j73iZk0SweYZYhoacF/KYCZPoT7epc1DLEsY59g+8sOsDEwAQN4Q3TX6/M89h5rEJtcp2JfYzLPhJRkDVXLFQioZdeGY9cLdpFD8QQ8Qbbav+9CEul9QXyaB8zHHmaQ0sfVupg16glvD5qpeyXjLNwg2d0eLPO8+vyM//6R4phwIjug6zChPvGD0c4nGMR1/+zCVOi3912CKwCy4dPX7TkqNZmO7jx9Uu+Hs9xbTVPxN35WQHhrZRHOeAv/lPzNxtpQ/uwhJ544CNgv9M5lJH1dqo3aqEW7ZZWoCgNK27UmI05Gc3c/PoRlUIn5G8A/ol/mRRz2qRWkiywzPmlqgD8cZ46GpvPa7qx/EVrRdGOJTU0z3KFmXZg568BzDwuZ/s73ockhB9DeOLHP+2lQxq/zL67k6eHLxfyRb4RZfN0BDMNprk/CiyTFDy7aPD+8US/VOusSZs2Y9QZIkYKVn1Int6a9HA3gFiJpKRZCOKo0CRCNn7Uf2ELcAzC7rrmfTEZQgr0UWV1ELxlaSOy49Di5pgq+IPsL4pZMbWGST9aS4Y03SEz+lxNhIfMUvRvgdXeaDaR9XytD8OCXQ7DSt2uVJ4wIYzLJDGIc+Z72tQA5Vq63LlFqQarmx8pDPWOjai+tk7HCh2kNd95HzOLY4aWnXGX3krcTMtZsOgVF/4wF2WLJheJ7gwJsRwYifgmJA9LVaw+mu1ztJitdG4KdDxm2AsCgnDrDk5sK5aPQ0m+1EMW6TjEIkDCrv2unzD/nhdG4y3quHHVFheOT0WAM/YBaEuphYUVOOtmlRx3KpTPrh0UyFYzumiUqdZtWY/5KpJ2P+eVM4CKxdjVQ7AIUPQSymtSG1HDLEb7g8PqnauMiQ5PHWFNqWjIr2YJSLDeE/UdQBGV5k5AKxbkmWqGL9s8nVXf0gAMHiCIIDvARPCPoqbJRR6hSFuVIJBAhTBTWJF9dGrC7QyqvUavnhgAJSRJDez1jQx4taeqIDIABuJTZJrTTUjzzTpNyCEo4qfIJUXvVkhnG/BA0VHiRDX4r6WDj71DTVWkuCkzm2ixWUF04DyQXJnrXYaacdrMzOz+XBndup8Rcu+RIhiglBk05r/oIu03VcyF7gAHIrET7jmDC09ezXw1NVuwd2P4Ds4a9aCA9DgGuE0Zfbobk0lROi91Qis15VN+26i29GmZjoAEAPL/E88n62ZOAvKN5qlzsG55JvTmkjWRZQfHKvgYfpd2FBkeo9mL3BBgmwPgK1RCjsTHPxtlXV9caRIUEQLaiWMvmJI5jNkjggHbFJVj4tuSxoPv0tW6LgQlJhpKhyJjbL7dwBkqbuyuZ067zDzcDBeOtC0fuwtufjcu7z+rRRya3XQPMrRrMkkFxEJCFAHWU4gsNvp6a33uRhOofz2VTGPeFjFPoniMmnJRQ/w70HjTvIZLWbC3IZ5tFw/vzgpV+U2wz4QWxwzCk+8S2h6fmgLycAu+hxa3bVuwdDTSHCZF82dtDZ5fBDlRLMEO+g5Y1ZHj+W2sujaAttYwY4nlNVRloyPxXH6vve85h+oHBxttNnQxDdEmBIOQio1k2pdxlLEpRz4w3uZ36woBbWqF5J0Elmk3VaMygMzh4ETymdt5Vz6J2E7PJbtIvHl+rqsRbI/xFf6H26wV6sZF0iaImpYPsgevouBcLerNW+1/K5C5BP4znwc1mDfDFpOJe5i9ji2XLcGpXosAbuctMdMFqBvtUa5x1RfI+nblP6g8hDt+2ggr6o6u72zKjBLY2vgZQmTO9zOUvdQq3Tw2FdE100uDaS/js+jXJMSDcXGWhwnFfTdO5MzaX1TLqjidbHgDuRoWj3oumBWTinrRekn6t6y8Und+T6L/vu9ZEcdmb3xFklCEKEreG1caC4oZRYo4ivzDaxSQKc9tdwh15423qmkBHgj2s45eUaOsaqw1Lq0KpSnQnTEAaQu5+JmnNyFwyTHceiUUfcJkSB1RrxRvsXIL7FoXhbxbBt8WauLqAzQfoAQKCMHQrUmF19JWMg9BHnwREvh/ZIUrK4nLCsw5Ia1tzxLVRsCprTeUlr8+sL0vdc1L1M6zfPx/oxaEeuoY5hDdAEr9XkpUp3hGRw5OyKwUfo5PmTWLmNkcr/V3NreFGJP5zgyTgL5jyzBo54Pdu6c+9EuhbgQ071uL9rUwObiB16+/cNOrROH91njK4WxRIJed8q5us1ekLAT4osLaOdQA1qLq66Mi/nMw2weozPAi3avX/RUaKm8LPfKrNpQ+kPGJ9yxUrn7ykVA/DMbwoNFU+AyfzTzcUIg6ZsJ09atsv/eJdFX/20QwGmslO5karspH6WPOf6TPsHTpcPCpsZHYNLbnWezydHFYFkP02yGlJgVp5Iti0xYl0qlG8UG4p/TKV/ZBNABmvgFwYnQKRtHGoLuJsGrue2K+YUBR7NSggPzy2IaUSCa5LuZin6FFuX0fL5sQCznkBRNXCocEMXQ+TpSCUd/VQ9RvFAorSeaYaiClYscpYg5s8KnYrawsJYj3eNiYrwR/rl0/vjggcZ0fEJuaUxS9wne2fUWnab9Cjvm8iEu3Q3d4nMad7dI9sqzvK1EWojl/d8Qf6fB8MN/Gy3qlvHSWenQySQUEYLuDGCvFTRFIpn+7PHz7sLPFGPPx5BfJJoknNhFKQBR4N/tCmWnL+suw2cpZ4dBphGcjM12AiOvn6y+1GctRLD8hDDk9eeIWPtsjN7hbuV0ZKwfEDLE5eFsKVd3tND1vWIPhgEFQL5njD4YpslEZ6eztYiJfmUXkOqhi+u+/ggxfaP4WeIbLygW/ziKbOil34AMVBszdgkOkP4CTPn0o/Gz4w4e391Mv1BRPpDAzPVy4Ck3XrLwi9Tx1pfy2OF0gsIRSG0ql9c3wyqGpWMOY9VIEz3pLxD61J9rJ8WGNrNT17U1X/GkcTRNLqPumx+b8cN7wfYJ+jteZSGnwMAs/JulI65a3Ain29nCfrNtugH18WAFQbdC7goW5CZvywQeqdexcsy6S1XSKw+Gpb5neA5zq0JZl150JM++F9+A9A43BxgB1YVnIUpA6E5PoAgKz6608YNus+gS7U42jyb60z2f5/oFNe+ItDpE6IqwzB8NZYLkWE4OI6ZsP5DGun+M6ozj1FxGj99fHrelorn6fGukCdlj+S37ztQC1UZzE1KsMGrO/JOpmAZvjjUwhvHTEIQUHWAlzsue4Ko7akvETzCjw7sSYgis4rHlZsMXE7YS9CcIzkOEtx0hQz6JKYoujyFqOrJDhfdNojg7nfPbrX2Wg3ZEe9g0QR5ztg6o5rTaCJhWd9lIVvsMIPCp2+0Cy15jPXi7XOjEEh+D3UXd/oQc2WfkCxI3Gw4k70xr7Ra/LdwRGoqalAZuutDy7M+AZdFvBtF9akchfc3bfB6HtfVqHCaBBolHnG32Mep8dsRKem6MsnYzZlzuYaf6KHHyDJdx1BbRpX8T4mf6myMWpOdhk3MoKraP8vZJPpb31XMUofIzfaHrPyrgNyRnlOJ1rZWwYhaQM3zAEVcoPStKFXjdZjq6BVGfZLHYDpeKotLwFhf/f1DgG762HQcZElXuPCd5Yjebo3uxOdJL1dyeXbu/KuHJi0v18fJilZxuIdt4wxGY1KglBLAhXHRG7XMiQN+dUZn+VhDWhmR109bO2BtswcvcTVqxbFHTLgdat2gJx2j8PJdp6F0A5BLlcI75lTEqim4C6ImGWN8z6GbcMqCfDbQhknx4S/Pw8RkABywV0yWsCUTRjaVoAjhu32p/A04nHLfsz/v+sXNZwe865aHGA5R3MPKEa4b61f6V5K7wapQgOUjR+CEeopYSyT9VvsJ6Hp9d6ejYzKSBBEMK05ThK6XDm8vmmg3Vv61qNRlsmTZGJUPH0/kVT/JfRgmf9UceG5JPD0MYE6WCAM5QhApg4sMN+w2+Xpt+K7pBUDuBgM8NKGrkqrVUII+Uqzu2IRJBUP1Z9Kq5n03/E+k5Z+lUqWnw8mM4q9TiHbD/SBFbAX5/DB89bfqG7YZWIjT2Bu+QM0t6BC5QYYYDHnm2EUDoBX30BmZhGK3TgWm/emqt8/li20suyBxNRoNOuayjLlr2+8LkZg9soszKD5osjf8g5zXIKvzpvpEpmnUfk7sJaeiLe3pcnz9H19DM/8XZv94LvjGZsYnwdBLYT7WAoxi0KMPxPwUhgfto8m/qkYA3UbHd1NxJ9vFGzduvUymwraM0TaqaAxtmDEm8rWjZy9+vAjaEOS6zvWYKbbOEcMvMgtf2/5G3Y6vXtmEyixXo9TM0rMYMzGXeakIg4NpJZ04IzrOH2owHiwbZNnuCvIR01TT2tH78ygfaJltPjIKEMKnIjEce6qhLA1p7JKz0q6bQ8YQprYhpLpZHdC7ZnOw9Dktw9qJaPokXDTCgFPiDQVaJN2j3VKRa59w9BtlsIaHmyCpfwx47FXRF2YmPClto0DFbm8APAcrEN7WboPIs0BePM+tXQge1l2cZkOSBxkGPy1fAeyCawbvgQzgJvYtPnE2HQhaN8VKAV0zIhatyzyPp96QcCJaYLbttgnL8E0aVzRPWDLy6CrqFMKIIfMgplRP+i409VU9DjgO4R1nyYLBH6jT90dVYdsM/QVinqvbDPuMZPuwWEBdMnpC2i6PNn9ojr7UhYsd/yweK1LKiZChiSr1VrRq2ChVCTVVQnwGq+6HNzyoW8c+3MM2siR1MwyPVbkz0S5j/IA2ymBYwtjnBFEh0hRAEdltAvG6XPYCzvLxfKhGx7WXHIRu7Rdh06vIbbbhnRkZfGTQ2EpTJJBHnE/5Y4YECjaCATrPJm80jmItRX+GA2ZNp8GfeKry8P5hmZZ4PCKbD20kBpj0YYnekFuZ6ec4ajXXD7Wyqv+DJcqmhRT2leo/q6dADVhWOcKkAMmpkicGgr0iVVDZLAQVdXpGgN1u8ZzMJbWT5P1iAFuPm7C5tku2D2QL/giKPDgvCGV2qireTlRBg0g2fROoaydkn/irNL+tLZf3LZ3K5bLtdojuMSh9bLazhdVtXe3q/LqCHs2bGxcPJGoNB5uqz6qnrFUIBB1sr7sFap56dLWKemOMPd5l66MUkyHM9dwbfxNohn1W1ejEDz+amiacN3nFzO9xUiSlUl+pNE/iqtYsR+v7IuVFiz4IUCy5JEJa8AJhyaHpGqdAIQyhFWaCP87gSOTPgbgcLJkvkTf8zdfhnyyEOc5REzCF22mSagUSNjuKkOKtiQOgk6flZQw7jN2J3rcJ8Gw8rcS3w2eG8Pea0Q1qlpslh5Kj4JA0Pl1rbivH1kQcO5o2rJdIcnrSYYekLy9nQDmC9ikvah/NpZxin9+msOFO1fPpcmQO23bVqzvMruxFHtyU40rdx2JFFcpDvA/eI8dFLhn/emnaqz4lGWatgefXt9B8wL8j3kzOwR0wj4WooSs3f1AIzSSOPvMieg7I6xOjgNyiduIZZH+LqAgm4QXgnyvFckDTniY06LB4Yjr1hoF4lkjXy5yn8e3oseDdjU/2rmm0J70IY5KDF+rASAO2ugEsS7n4AMzvGpOgrT1Aj4St5JeOuS420sYDVbPcuueetyLOEoE0DmPzt6vaCkMSnpcK4BSSZU9bjJLbtz6XWHuIxR6s1/4Zg/TFH8Hfes49UNMs4mj8vbh66g/U34Alsvz10+HzERwH7PhsUb6vpInW1M3G0yOucfVG8X2OVse1hrxkqzHzEDiTof2Y7WZEStQqXwccOo+ZnmHBUW+6bS7NMeYMS01AF3kDblJgX5PgA1fwDJ+ef2x825ZkFAT3Wj7BGUN6waMPjgVWB+TuMYIxsbqvsCNklS3bIeobWDuBNcFzO3IKA+WoZwjCCfC5+2iQ9GSn2XhrjQyS0/OGFNWsTHhDLwoYBUYzar+IQIruyHqcKeGWd6EL8bsW6QRm+G3gbovLCPjJpDEvdNDx8KwgazJbraoRSLFZEalTxBs1R3AFVTHfVJW6aF7CNd7Nba7SMHaHjspMGUVU4HqMXy095Fu0sY4/wobAELnVua9nHj7RycjeK6H71sUhvG8XdAbJ55yhTwRWxDg3Jw0uK6+QmkZ4rF1YBHgQDffZyGKuez7jTaqjFpmt7UMxghu0ul+jKBBKC77R2Ip/szixm9jEpiaez1eWHmdgDvjLIus6QDtQTlC+S5Fty/7qEAhZl6Y6ZR+bHVKCQ6+XR8eZKQAVT2lexuXM9lvT5zVnRFf2FyXyMUh4fQ0b2UMJJJY41dzhBPEoto2lFO8M3UvUphB9UxzWA3PSaY5gdnrF87yc1l5eY7W9/hY964sVf0bLU5q6FmXumKFvic+5HclgzodQGSZ8yW3TaW7ArXypwEKtyKwmrP/0cOcM6dLc5rQ9AcU3TJkPWuM9TNMX81PP6GYr1CFIfh22LWtRRHwMZJeAz9lv+v0fcgEnfQ+Z3hJct9AZw2DiZfFrUqWPys0n5HmyHXpPzGvnAcyluPxOfMYh423XvUnJUw5YHYldhvf24es3Kn20EU6D9y22IE++KN8hIZ5to8Vww67j1TOlm0tRG91L4Fuoa09r9cD8dB9LoII8QUpRLjPDS5C65RgWp2VtZfGaryVCz/Sd0Y5ThtjZY76ABcqqe71ZXtGSA4xKLrqu3E811HPKcWisyFxGnopLD3lmKjdM9QLpj9kka9RASWTmamIwyhtPX6AffI/6jHpUvlSxFwi8SzyB9Zy2ccVtd/C7/2lMpqnXWexh+3yec3b2StV3tQ7f0dAQ+y9CWiL2qe64/lNXbQzMF/Db00PaVSULxTl8NBUgPMc7m27vKgXUpxcCOtAlRUOWBACENzdk6ZONEIMIgING9yf52eSk5BER1RvpXqdj3+lYDZakjZsqdtm0MThAmhSSKCyEbh72dp0ru/Ir8qOfUi51tw25qvTrQBOK3KgjT+C6RXFuVADfEGZ/GwSvqEZ+auDprDDfHLFP9+NsOZwIiJ80pOB13dZuXrNoRv4xwYkdG+chof4/ChWkLG2RXXCH9W9Hfm/h97l/IR/GVZzG94/behz13WhztYB6sA8LutLCZBFtgiN1Lp7hA6IIZqmCRr9ZfxeWf5uqjkiCxRxO9wu9HCRYbxb8LIOJZUjk4QeYDgMrRQtve1gEy6hpk8+mT71EfCmLPtQ0r/NlHH/cBVat98PayZ/fWi691La80E6wImQy4VxaRCZ9SN7Lh4FVDzL1UEfdf9a4DfBaoP/egazE6Czyl0uQnI9kakwC6T4PL7/GbfX326NGz3jaJ2WryDLQ2q8CCPfkC2Oy0JJV2zS/ipef93bDmoXenQrTHA2KAR3ZLJ/YsA2WYEGiPyYTd9l3Ilm/UJYxZwBs0h3vbCEfvzK0tH7EPYfYRf3vPivqiC5+jhFHpKYzmrbEOCvSMmYwiG0qcKX/pNSFu6lZAuzpssg4vQUQI3Wm15NLk+199RTr2ozW4GlZfYPa1V4V1kr9/NkeUzwtuCmUqSp3W8BPQur8Ob95NIoqBC5M4yBMYmdx3KVGlTOqKOZwzyTUGWxsv6T6WKbS4gPk5M1YptoKJA2eRlR72auSNx1nvOpDCy2j+lHpI1JhpL2ItJRHZjmyjcL3sFgjaIweXOAOzOyBJX0KjQwo6Zofx2ndmesSfWJ5OzPLPphrZhmazSYUqQARQbsQolYTNS6u5mSKJotqHQkZl4sZb7frWplmdrMgFTFrysMstQ9O+jFyn3UM6ydOz/2oEwOTq/GbVVjaswLLFNSjW94ja9ihmrSeIwcD0GhopZYc0MUPS76EapATslN7Bzhkk88xN/E+P4J40GeFN05863gEjyoYDY5zFOJPI47JHAJiQ6xDciUSC8B6kQrRGrAZCbiJ8e9yzfFg1q1WNmOepj9Hqd9ogoW5bqcd1Nzkd3wX+C4bwSBeKxN0NjlGNd2wlMUntNK41dXY3bp9lQ0vPP3ytkPvB44SPIOL14cLHBgR0HO9znXfhR4nyxXXUf3XmU8dwlmgWQLc8nTjCYur0+ZscXl/uCoWK81rdNkrMt1tG65aYyZzLoCuB+WkeQxIgvYLYw2SzDEWWb1H35FQwV5msVRfk+/7q9pBKE2+ivsg+SFx+dhO2wnb+EOKpq80cSBQ0mul8/etN7cz/8JvDIhQ6aGRzaMN8fLOE0ahz4/RmBOZA45Cykwywj8ICKKN8xmnnprKDI0oLG8ccqn4u4XOnJtAO7AbOUXZk49EVKftUE1q+fHYkdYEQr+n3JRZRcn+RCc7hh3eWWjLW3VIvqI+71Xnlp/4vFDPvV8J2qeRQWFc6XAzq8v53F/SDKBlqgAHBqxX6pU9UFoowyfNlt6Oq6Fcsr1d7ajUq49tSDtYtkz3zAa3zaKDKVLVScelxXFLDy+04RkSPM8nqoAwXKhk7gptVh9tSe2NEPCpqvlWIxGbkScR518KJHhOdiBVL5EPicD+xhbU0hcQGi82absAsUZNfEnSmJypBfkiccLvxaQCBL8WLEqRXaPdgG9rVFJehspGe7piO3+ftgZMmFn4kik+NZp5ozVr6VLMO1zc2O7tSGQudQq1m4zjkEhpVfmexRwQCBe2oNoVaeQ8gWvt+BCbHOLMHWTXH56+qYj4Aa2W7H/k81oBCQtyLclmiUca3cdJZ3b1/WjMEDUWw5IKNpWCJxW1yu+uOxToaKLRcnWbJ7ynWXGL2t27wwjLyjdep5AHwn+lZEwj1kvaqiGZbej7wqhRrWLCDkn0zZTtednOzLHHhHhkRugQkO2mK0n+t60huvXypyBkLaUx/kqHdsJil2nAjdGMRxRqLczAWjGQqHUKkEnWDubReu5UnRouFZg6HnrdaSy/f9qBMxTQpN/MfGem9v5obNxJ8mZcjT19pgBW4xZRKemxeRzw8fEiBZk0692cUZT/q+hbeNRP8fGj1zyBYbYxaghggJ+pL5hjzZrpSs5FT0L+8Ftjs3+DqQc8ej8cwN/kbpMDpCqPv/aYhB/RcgZaBGKtGQW5Nssb0B8UKQpOtLKbzpBFoZpZ1aZo+JyexwDex6t0atlxWyu3ZqRYZDZ2xgUoSPqNIpdoom9luWdlnXV6Z9ED5X27HCD74mnF4GjkIQP5enzb38FkSUXV3vZ1mIbonLm3BHf8vqoqbdj/pZZG2nZLgNBmnIBVss2NaKQQMGS7IEzk/ESX0YS+gCuXejfW4B/IJuO9YEf/JR6GAlilrNmeqa59ijgBFFBfo1nY/Skh6vLJxIApzsZ2mNT1DdPzBjknaWKFDgMzr63huOSAMx6rzY8PrdmpGGiJNe322KgfJssNSr8pXrG78y7u6J8fuTu5WIEEwwHidjZldR3ZKasYNFy8OLtsRXssMQaQApoSneTmnY2nUFtBeUe9QKuSwHrQTHiV43e4U3F8yetdNHLlNhFHNaeMMOcNMZ2QlsOJk6y/NJkDOH92HwBmjetkWXyDxQ334VtWZhm9gq7iUjj0LILxFmpcj8fa8+vcKySZ026inlIVzi9/bWhrxaB5EgpeakdJ4jBPErpffxmDoIa9joNpsTPCQA3ZbhnROXXs=</script>
 </main>
 
 <footer>

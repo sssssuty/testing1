@@ -1,0 +1,3 @@
+exclude:
+  - .private-cases
+  - scripts

@@ -129,7 +129,25 @@ main { flex: 1; }
   color: var(--accent);
   margin-bottom: 14px;
 }
-.case-kicker { color: var(--muted); }
+.case-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.case-kicker {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.case-condensed-tag {
+  flex-shrink: 0;
+  padding: 3px 10px 5px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+}
 .case-title {
   font-size: 48px;
   font-weight: 500;
@@ -228,6 +246,15 @@ main { flex: 1; }
 .fig-wide .ph { aspect-ratio: 16 / 9; }
 .fig-pair .ph { aspect-ratio: 4 / 3; }
 .fig-trio .ph { aspect-ratio: 3 / 4; }
+.fig-scroll {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+}
+.fig-scroll::-webkit-scrollbar { display: none; }
+.fig-scroll figure { flex: 0 0 82%; min-width: 0; }
+.fig-scroll .ph { aspect-ratio: 4 / 3; }
 .fig figcaption {
   margin-top: 10px;
   font-size: 14px;
@@ -348,6 +375,10 @@ footer {
    Blocks inside the content use a 5-column grid with the same gap,
    so they line up with the page columns. */
 @media (min-width: 861px) {
+  .fig-scroll { gap: var(--gap); }
+  .fig-scroll figure { flex-basis: calc(40% - 0.6 * var(--gap)); }
+  .fig-scroll .ph { aspect-ratio: 3 / 4; }
+
   .case-copy,
   .case-meta,
   .case-body {

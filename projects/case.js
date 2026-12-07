@@ -1,11 +1,9 @@
 /* Shared behavior for project detail pages: access check, clock, mobile nav, anchor highlight. */
-(function () {
-  if (!window.TingyuProjectsAuth || !TingyuProjectsAuth.isAllowed()) {
+(async function () {
+  if (!await TingyuProjectsAuth.reveal()) {
     location.replace("../work.html");
     return;
   }
-  var content = document.getElementById("projects-content");
-  if (content) content.hidden = false;
 
   /* Clock */
   var clock = document.getElementById("sf-clock");

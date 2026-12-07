@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/favicon/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://use.typekit.net/zoh5fgq.css">
 <script src="projects-auth.js"></script>
+<script src="projects-crypto.js"></script>
 <script>
   /* Visitors who already entered the passcode go straight to the curated projects. */
   if (window.TingyuProjectsAuth && TingyuProjectsAuth.isAllowed()) location.replace("projects.html");
@@ -469,7 +470,7 @@
         <form class="passcode-row" id="passcode-form" autocomplete="off">
           <label class="visually-hidden" for="passcode-input">Passcode</label>
           <input
-            type="text"
+            type="password"
             class="passcode-input"
             id="passcode-input"
             name="passcode"
@@ -495,7 +496,7 @@
           <p class="project-desc">An AI revenue cycle management solution that helps US healthcare systems and physicians get paid.<br>I'm leading both product design and brand design from zero to one.</p>
           <ul class="project-meta">
             <li><span class="k">Role</span><span class="v">Founding Designer</span></li>
-            <li><span class="k">Platforms</span><span class="v">Web Application</span></li>
+            <li><span class="k">Platforms</span><span class="v">Enterprise AI Software</span></li>
             <li><span class="k">Awards</span><span class="v">IF Design Award, IDEA Award, IDA Award, Indigo Award, NY Digital Design</span></li>
             <li><span class="k">Link</span><span class="v"><a href="https://www.youlify.ai/" target="_blank" rel="noopener">Official Site</a></span></li>
           </ul>
@@ -574,28 +575,30 @@
     });
   })();
   (function () {
-    var PASSCODE = "THOUGHTFUL";
     var form = document.getElementById("passcode-form");
     var input = document.getElementById("passcode-input");
     var noti = document.getElementById("passcode-noti");
 
-    /* A valid passcode opens the curated projects for 30 minutes. */
-    function openProjects() {
-      if (window.TingyuProjectsAuth) TingyuProjectsAuth.grant();
-      window.location.href = "projects.html";
-    }
-
     if (form && input) {
-      form.addEventListener("submit", function (e) {
+      var button = form.querySelector('button[type="submit"]');
+      form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if ((input.value || "").trim().toUpperCase() === PASSCODE) {
-          openProjects();
-          return;
-        }
-        if (noti) {
+        if (button.disabled) return;
+        button.disabled = true;
+        try {
+          if (await TingyuProjectsAuth.unlock(input.value)) {
+            input.value = "";
+            window.location.href = "projects.html";
+            return;
+          }
           noti.classList.add("is-visible");
           input.focus();
           input.select();
+        } catch (error) {
+          noti.firstChild.textContent = "Could not unlock here. Use HTTPS or a localhost preview, or ";
+          noti.classList.add("is-visible");
+        } finally {
+          button.disabled = false;
         }
       });
     }
