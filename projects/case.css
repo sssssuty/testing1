@@ -1,5 +1,6 @@
 /* Shared styles for project detail pages. */
-html.projects-locked body { visibility: hidden; }
+#projects-loading { padding-block: 48px; }
+#projects-loading a { text-decoration: underline; }
 
 :root {
   --bg: #ffffff;

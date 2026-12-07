@@ -60,7 +60,8 @@
       var title = content.querySelector(".case-title");
       if (title) document.title = title.textContent + " · Tingyu Su";
       content.hidden = false;
-      document.documentElement.classList.remove("projects-locked");
+      var loading = document.getElementById("projects-loading");
+      if (loading) loading.hidden = true;
       return true;
     } catch (error) {
       clear();

@@ -7,11 +7,13 @@
 <meta name="description" content="Selected work by Tingyu Su.">
 <link rel="icon" href="assets/favicon/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://use.typekit.net/zoh5fgq.css">
-<script src="projects-auth.js"></script>
-<script src="projects-crypto.js"></script>
+<script src="projects-auth.js?v=2"></script>
+<script src="projects-crypto.js?v=2"></script>
 <script>
   /* Visitors who already entered the passcode go straight to the curated projects. */
-  if (window.TingyuProjectsAuth && TingyuProjectsAuth.isAllowed()) location.replace("projects.html");
+  if (typeof window.TingyuProjectsAuth?.unlock === "function" && TingyuProjectsAuth.isAllowed()) {
+    location.replace("projects.html");
+  }
 </script>
 <style>
   :root {
@@ -595,7 +597,7 @@
           input.focus();
           input.select();
         } catch (error) {
-          noti.firstChild.textContent = "Could not unlock here. Use HTTPS or a localhost preview, or ";
+          noti.firstChild.textContent = "Could not unlock the projects. Refresh the page and try again, or ";
           noti.classList.add("is-visible");
         } finally {
           button.disabled = false;

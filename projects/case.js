@@ -1,6 +1,8 @@
 /* Shared behavior for project detail pages: access check, clock, mobile nav, anchor highlight. */
 (async function () {
-  if (!await TingyuProjectsAuth.reveal()) {
+  var auth = window.TingyuProjectsAuth;
+  if (typeof auth?.reveal !== "function") return;
+  if (!await auth.reveal()) {
     location.replace("../work.html");
     return;
   }
