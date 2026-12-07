@@ -7,14 +7,8 @@
 <meta name="description" content="Selected work by Tingyu Su.">
 <link rel="icon" href="assets/favicon/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://use.typekit.net/zoh5fgq.css">
-<script src="projects-auth.js?v=2"></script>
+<script src="projects-auth.js?v=3"></script>
 <script src="projects-crypto.js?v=2"></script>
-<script>
-  /* Visitors who already entered the passcode go straight to the curated projects. */
-  if (typeof window.TingyuProjectsAuth?.unlock === "function" && TingyuProjectsAuth.isAllowed()) {
-    location.replace("projects.html");
-  }
-</script>
 <style>
   :root {
     --bg: #ffffff;
@@ -180,6 +174,9 @@
     padding-bottom: clamp(72px, 12vw, 140px);
   }
   .project:last-of-type { padding-bottom: 0; }
+  #projects-content .project:hover { opacity: 1; }
+  #projects-content .project:hover .project-title,
+  #projects-content .project:hover .project-media { opacity: 0.55; }
 
   .work-brands {
     margin-top: clamp(48px, 8vw, 80px);
@@ -464,7 +461,7 @@
   </div>
 </header>
 
-<main>
+<main id="public-work">
   <section class="projects" id="work">
     <div class="wrap">
       <div class="passcode-gate" id="passcode-gate">
@@ -475,7 +472,6 @@
             type="password"
             class="passcode-input"
             id="passcode-input"
-            name="passcode"
             placeholder="Enter passcode to proceed"
             spellcheck="false"
             autocapitalize="characters"
@@ -529,6 +525,9 @@
     </div>
   </section>
 </main>
+<main id="projects-content" hidden>
+  <script type="application/octet-stream" id="project-payload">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</script>
+</main>
 
 <footer>
   <div class="wrap foot">
@@ -580,7 +579,15 @@
     var form = document.getElementById("passcode-form");
     var input = document.getElementById("passcode-input");
     var noti = document.getElementById("passcode-noti");
+    var auth = window.TingyuProjectsAuth;
 
+    async function showProjects() {
+      if (!await auth?.reveal?.()) return false;
+      document.getElementById("public-work").hidden = true;
+      return true;
+    }
+
+    if (auth?.isAllowed?.()) showProjects();
     if (form && input) {
       var button = form.querySelector('button[type="submit"]');
       form.addEventListener("submit", async function (e) {
@@ -588,11 +595,13 @@
         if (button.disabled) return;
         button.disabled = true;
         try {
-          if (await TingyuProjectsAuth.unlock(input.value)) {
+          if (await auth.unlock(input.value)) {
+            if (!await showProjects()) throw new Error("Could not decrypt the project list.");
             input.value = "";
-            window.location.href = "projects.html";
+            window.scrollTo(0, 0);
             return;
           }
+          noti.firstChild.textContent = "Please enter a valid passcode, or ";
           noti.classList.add("is-visible");
           input.focus();
           input.select();

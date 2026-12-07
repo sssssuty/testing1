@@ -69,16 +69,6 @@
     }
   }
 
-  function syncProjectLinks() {
-    var session = read();
-    var links = document.querySelectorAll('.nav-links a[href$="work.html"], .nav-links a[data-public-href]');
-    links.forEach(function (link) {
-      var href = link.dataset.publicHref || link.getAttribute("href");
-      link.dataset.publicHref = href;
-      link.setAttribute("href", session ? href.replace(/work\.html$/, "projects.html") : href);
-    });
-  }
-
   global.TingyuProjectsAuth = {
     isAllowed: function () { return read() !== null; },
     unlock: unlock,
@@ -92,7 +82,6 @@
     }
   });
   global.addEventListener("pageshow", function () {
-    syncProjectLinks();
     if (document.getElementById("project-payload") === null &&
         document.getElementById("projects-content") && !read()) location.reload();
   });

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const privateDir = join(root, ".private-cases");
 const pages = [
-  "projects.html",
+  "work.html",
   "projects/ai-conversation-data-visualization.html",
   "projects/end-to-end-product-workflow.html",
   "projects/design-system.html",
@@ -76,7 +76,7 @@ if (existing && !rotate) {
 
 const outputs = pages.map((name) => {
   const path = join(root, name);
-  const source = join(privateDir, basename(name));
+  const source = join(privateDir, name === "work.html" ? "projects.html" : basename(name));
   const html = readFileSync(path, "utf8");
   if (initialize) {
     const match = html.match(main);
