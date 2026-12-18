@@ -48,6 +48,40 @@
     return true;
   }
 
+  function localPreview() {
+    if (location.protocol !== "file:") return null;
+    var path = location.pathname;
+    var source;
+    if (path.endsWith("/work.html")) {
+      source = ".private-cases/preview/work.js";
+    } else if (path.endsWith("/projects/ai-conversation-data-visualization.html")) {
+      source = "../.private-cases/preview/ai-conversation-data-visualization.js";
+    } else if (path.endsWith("/projects/end-to-end-product-workflow.html")) {
+      source = "../.private-cases/preview/end-to-end-product-workflow.js";
+    } else if (path.endsWith("/projects/healthcare-fintech-branding.html") ||
+               path.endsWith("/projects/design-system.html")) {
+      source = "../.private-cases/preview/healthcare-fintech-branding.js";
+    } else {
+      return null;
+    }
+
+    return new Promise(function (resolve) {
+      var script = document.createElement("script");
+      script.src = source;
+      script.onload = function () {
+        var html = global.TingyuLocalCasePreview;
+        delete global.TingyuLocalCasePreview;
+        script.remove();
+        resolve(typeof html === "string" ? html : null);
+      };
+      script.onerror = function () {
+        script.remove();
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+  }
+
   async function reveal() {
     var session = read();
     var content = document.getElementById("projects-content");
@@ -55,6 +89,7 @@
     if (!session || !content || !payload) return false;
     try {
       var html = await decrypt(bytes(session.key), payload.textContent.trim());
+      if (read()) html = await localPreview() ?? html;
       if (!read()) return false;
       content.innerHTML = html;
       var title = content.querySelector(".case-title");

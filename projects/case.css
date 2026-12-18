@@ -171,6 +171,10 @@ main { flex: 1; }
   margin-top: 48px;
   aspect-ratio: 16 / 10;
 }
+img.case-hero-media {
+  height: auto;
+  aspect-ratio: auto;
+}
 .case-meta {
   margin-top: clamp(40px, 6vw, 72px);
   display: grid;
@@ -248,6 +252,17 @@ main { flex: 1; }
   border-radius: 4px;
 }
 .case-operation-flow span { color: var(--muted); }
+
+@media (min-width: 861px) {
+  .case-team-responsibilities {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 24px) / 3);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .case-team-responsibilities li { scroll-snap-align: start; }
+}
 
 /* Label + description rows */
 .rows {

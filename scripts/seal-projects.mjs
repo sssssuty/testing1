@@ -76,7 +76,10 @@ if (existing && !rotate) {
 
 const outputs = pages.map((name) => {
   const path = join(root, name);
-  const source = join(privateDir, name === "work.html" ? "projects.html" : basename(name));
+  const fragmentName = name === "work.html" ? "projects.html" : basename(name);
+  const source = join(privateDir, !initialize && fragmentName === "design-system.html"
+    ? "healthcare-fintech-branding.html"
+    : fragmentName);
   const html = readFileSync(path, "utf8");
   if (initialize) {
     const match = html.match(main);
