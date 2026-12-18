@@ -465,9 +465,7 @@ footer {
 
   .case-meta > :nth-child(n + 3) { grid-column: span 2; }
   .case-analytics .case-meta > :nth-child(3) { grid-column: span 1; }
-  .case-meta--billing { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .case-meta--billing > :nth-child(n) { grid-column: auto; }
-  .case-meta--billing > :nth-child(n + 5) { grid-column: span 2; }
 
   .case-toc { grid-column: span 1; }
   .case-content { grid-column: span 5; }
